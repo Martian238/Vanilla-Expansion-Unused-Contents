@@ -1,0 +1,19 @@
+        rockCoreDrill = new RockCoreDrill("rock-core-drill"){{
+            requirements(Category.production, ItemStack.with(
+                    VEItems.iron, 20
+            ));
+            size = 2;
+            tier = 3;
+            drillTime = 1120f;
+            warmupSpeed = 0.015f;
+            alwaysUnlocked = true;
+            drillCount = 4;
+            drillOffsetX = new float[]{-4f, 4f, -4f, 4f};
+            drillOffsetY = new float[]{-4f, -4f, 4f, 4f};
+            drillSpeedMultipliers = new float[]{1.0f, 1.0f, 1.0f, 1.0f};
+            drawMultipleDrills = true;
+            drawMineItem = true;
+            liquidBoostIntensity = 1.6f;
+            consume(new ConsumeLiquid(Liquids.water, 4f / 60f){{optional = true;booster = true;}});
+            shownPlanets = ObjectSet.with(VEPlanets.proxima);
+        }};

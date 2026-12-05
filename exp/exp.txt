@@ -1,0 +1,34 @@
+        expTurret = new ExpTurret("exp-laser-turret"){{
+            requirements(Category.turret, ItemStack.with(Items.copper, 90, Items.silicon, 40, Items.titanium, 15));
+            size = 2;
+            health = 600;
+            reload = 35f;
+            range = 140f;
+            targetAir = false;
+            shootSound = Sounds.shootLaser;
+            consumePower(2f);
+            maxLevel = 10;
+            expFields = new EField[]{
+                new EField.ELinear(v -> range = v, 120f, 2f, Stat.shootRange, v -> Strings.autoFixed(v / tilesize, 2) + " blocks"),
+                new EField.EBool(v -> targetAir = v, false, 5, Stat.targetsAir)
+            };
+            shoot = new ShootPattern(){{shotDelay = 12f;shots = 2;}};
+            shootType = new ExpLaserBulletType(140f, 25f){{
+                damageInc = 7f;
+                expGain = buildingExpGain = 2;
+                fromColor = Pal.accent;
+                toColor = Pal.lancerLaser;
+            }};
+            shownPlanets = ObjectSet.with(VEPlanets.proxima);
+        }};
+        expWall = new ExpWall("exp-wall"){{
+            requirements(Category.defense, ItemStack.with(Items.titanium, 24, Items.silicon, 24));
+            size = 2;
+            health = 3240;
+            maxLevel = 12;
+            damageExp = 1 / 20f;
+            expFields = new EField[]{
+                new EField.ELinear(v -> damageReduction = v, 0.1f, 0.02f, Stat.armor, f -> Strings.autoFixed(Mathf.roundPositive(f * 10000f) / 100f, 2) + "%")
+            };
+            shownPlanets = ObjectSet.with(VEPlanets.proxima);
+        }};
